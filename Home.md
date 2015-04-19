@@ -15,5 +15,19 @@
 誤  
 　_test.html_  
 正  
-　_index.html_  
+_index.html_  
 
+### P403
+リスト5-2-1   
+誤  
+```
+[general]
+state_file =/var/log/message
+```
+正  
+```
+[general]
+state_file = /var/lib/awslogs/agent-state
+```
+記述として正しいのはこちらだが、
+そもそも、[general]は/etc/awslogs/awslogs.conf に記述されているので、awscli.confには記載しない
